@@ -1,0 +1,58 @@
+name: X
+options:
+  bundleIdPrefix: com.xai
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: "2.6.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "61"
+targets:
+  X:
+    type: application
+    platform: macOS
+    sources:
+      - path: X/Sources
+      - path: X/Resources
+    dependencies:
+      - package: Sparkle
+        product: Sparkle
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xai.Grok
+        PRODUCT_NAME: X
+        INFOPLIST_FILE: X/Info.plist
+        CODE_SIGN_ENTITLEMENTS: X/X.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CC989JZCNV
+        COMBINE_HIDPI_IMAGES: YES
+    scheme:
+      testTargets:
+        - XTests
+  XTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: X/Tests
+      - path: X/Sources/Destination.swift
+      - path: X/Sources/LinkPolicy.swift
+      - path: X/Sources/LegacyInstall.swift
+      - path: X/Sources/XMoneyPasskeyHandoff.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xai.Grok.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
